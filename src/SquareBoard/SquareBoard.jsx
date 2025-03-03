@@ -15,7 +15,6 @@ function SquareBoard() {
   const [rowLen, setRowLen]   = useState(0)
   const [colLen, setColLen]   = useState(0)
   const [clear,  setClear]    = useState(false)
-  const [flippedTiles, setFlippedTiles] = useState([])
   const countdbg    = useRef(0)
   const filledTiles_c    = useRef([])
   const flipping_nonvisited    = useRef([])
@@ -181,7 +180,7 @@ function SquareBoard() {
       let nid =Number(id);
       if (visited.has(nid)) continue;
 
-      if (!flippedTiles.includes(id))
+      if (!filledTiles_c.current.includes(id))
       {
         const filledTiles_c_start = performance.now();
         filledTiles_c_temp.push(id);
@@ -259,7 +258,7 @@ function SquareBoard() {
     if (visited.includes(nid)) return;
     
     var curSymbol = squareElem.getElementsByClassName("symbol")[0];
-    if (!flippedTiles.includes(id))
+    if (!filledTiles_c.current.includes(id))
     {
       let newFlippedTilesArr= [...filledTiles_c.current,id ];
       filledTiles_c.current = newFlippedTilesArr
