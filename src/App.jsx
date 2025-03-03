@@ -10,8 +10,8 @@ export const GameContext = createContext();
 function App() {
   const [options, setOptions] = useState({
     nrMines : 10,     
-    nrCol   : 50,//20, //100, //10,     
-    nrRow   : 50,//20, //100, //10,
+    nrCol   : 10,//50,//20, //100, //10,     
+    nrRow   : 10,//50,//20, //100, //10,
     playername: "",
     reset   : false,
     

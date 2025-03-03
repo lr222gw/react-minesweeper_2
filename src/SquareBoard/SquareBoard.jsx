@@ -66,6 +66,7 @@ function SquareBoard() {
       }
     );
     setMineArray(mineIds);
+    console.log(`pickMineSquares, setting MineArray: ${mineIds}`);
   }
 
   const sleep = (ms) => {
@@ -96,6 +97,7 @@ function SquareBoard() {
   
   const revealSquares = (id, visited = []) =>
   {
+    console.log(`revealSquares, mineArray: ${mineArray}`);
     console.time("startAll")
     console.time("norecursive")
     revealSquares_no_recursive(id, visited);
@@ -112,6 +114,7 @@ function SquareBoard() {
 
       tempSquareArr.push(flip(curId,mcount));
     }
+    flipping_nonvisited.current = [];
     console.timeEnd("flipTime")
     
     countdbg.current = 0;
@@ -334,6 +337,7 @@ function SquareBoard() {
   }
 
   const squarArrMem = useMemo(() => {
+    if(options.reset) return <></>;
     return squareArray.map((x,index) => {
       return (<Square key={x.id} id={x.id}  revealSquares={revealSquares} 
         color={x.color}
@@ -343,9 +347,9 @@ function SquareBoard() {
         classList={x.classList}
         />);
     })
-  }, [squareArray])
+  }, [squareArray, options.reset])
 
-
+  console.log(`Before render: ${mineArray}`);
   return (
     <>
     <div style={{gridTemplateColumns:`repeat(${colLen},35px)`}} className='container' >
