@@ -63,8 +63,8 @@ function Square({
     <div id={id} className={["cell",...classList].join(" ")}
       onContextMenu={(e) => {e.preventDefault();}} // Prevent rightclick to open context menu...
       onMouseDown={(e) => {clickSquare(e)}} 
-      onMouseEnter={(e) => mouseHover(e.currentTarget)}
-      onMouseLeave={(e) => mouseNotHover(e.currentTarget)}
+      // onMouseEnter={(e) => mouseHover(e.currentTarget)}
+      // onMouseLeave={(e) => mouseNotHover(e.currentTarget)}
       >        
         <p className='square_id'>{id}</p>
         <div className='symbolDiv' style={{backgroundColor:backgroundColor}}>
